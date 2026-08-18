@@ -1,0 +1,49 @@
+% 흐름도 템플릿 — 관례: 시작/종료 단자, S번호(우측 직선 지시선), 마름모 분기+예/아니오 라벨
+% 사용법: 노드 라벨·S번호·좌표만 수정. S번호를 새로 도입하면 명세서 상세설명에도 반영 필요.
+\documentclass{article}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans CJK KR}% 다른 머신이면 설치된 CJK 폰트로 교체
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\pagestyle{empty}
+\begin{document}
+\vspace*{20mm}
+\begin{center}
+\begin{tikzpicture}[
+  term/.style={draw, line width=0.35pt, rounded corners=4.4mm, minimum height=9mm,
+               minimum width=24mm, align=center, font=\small},
+  box/.style={draw, line width=0.35pt, minimum height=10mm, minimum width=44mm,
+              align=center, font=\small, inner xsep=2.5mm},
+  dec/.style={draw, line width=0.35pt, diamond, aspect=2.4, align=center,
+              font=\small, inner sep=1pt},
+  ln/.style={line width=0.35pt},
+  ar/.style={ln, -{Stealth[length=2.6mm]}},
+]
+% S번호: 박스 오른쪽 직선 지시선
+\newcommand{\snum}[2]{\draw[ln] (#1.east) -- ++(5mm,0) node[right,font=\small]{#2};}
+
+\node[term] (st)  at (0,0)     {시작};
+\node[box]  (s1)  at (0,-2.1)  {데이터 취득};
+\node[box]  (s2)  at (0,-4.2)  {전처리};
+\node[dec]  (d1)  at (0,-6.9)  {조건 충족 ?};
+\node[box]  (s4)  at (0,-9.7)  {정상 처리};
+\node[box, minimum width=36mm] (s5) at (5.8,-6.9) {예외 처리 및\\사유 기록};
+\node[term] (en)  at (0,-11.8) {종료};
+
+\snum{s1}{S110} \snum{s2}{S120} \snum{s4}{S140}
+\draw[ln] (d1.west) -- ++(-5mm,0) node[left,font=\small]{S130};
+\draw[ln] (s5.east) -- ++(5mm,0) node[right,font=\small]{S150};
+
+\draw[ar] (st.south) -- (s1.north);
+\draw[ar] (s1.south) -- (s2.north);
+\draw[ar] (s2.south) -- (d1.north);
+\draw[ar] (d1.south) -- node[right,font=\small,pos=0.35]{예} (s4.north);
+\draw[ar] (d1.east)  -- node[above,font=\small,pos=0.45]{아니오} (s5.west);
+\draw[ar] (s4.south) -- (en.north);
+\draw[ar] (s5.south) |- (en.east);
+
+\node[font=\large] at (0,-13.6) {도 2};
+\end{tikzpicture}
+\end{center}
+\end{document}

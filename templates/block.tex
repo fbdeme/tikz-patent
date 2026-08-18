@@ -1,0 +1,49 @@
+% 블록도 템플릿 — 관례: 부호 박스 밖+물결 지시선, 직교 배선, 0.35pt 흑선, A4 별지
+% 사용법: 노드 라벨·부호·좌표만 수정. 부호는 명세서 【부호의 설명】과 일치시킬 것.
+\documentclass{article}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans CJK KR}% 다른 머신이면 설치된 CJK 폰트로 교체
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\begin{document}
+\vspace*{20mm}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, line width=0.35pt, minimum height=11mm, minimum width=30mm,
+              align=center, font=\small, inner xsep=2.5mm},
+  ln/.style={line width=0.35pt},
+  ar/.style={ln, -{Stealth[length=2.6mm]}},
+]
+% 부호 + 물결 지시선 (박스 밖 좌상단)
+\newcommand{\rnum}[2]{%
+  \node[inner sep=1pt, font=\small] (r#2) at ([shift={(-2.5mm,5mm)}]#1.north west) {#2};
+  \draw[ln] ([shift={(0.5mm,-0.5mm)}]r#2.south east)
+    .. controls +(1.2mm,-1.8mm) and +(-2.2mm,1.8mm) ..
+    ([shift={(2.5mm,0mm)}]#1.north west);
+}
+
+\node[box] (b100) at (0,0)        {데이터 수집부};
+\node[box] (b200) at (5.6,1.9)    {전처리부};
+\node[box] (b300) at (5.6,-1.9)   {특징 추출부};
+\node[box] (b400) at (11.2,0)     {판정부};
+\node[box] (b500) at (11.2,-4.2)  {기록부};
+\node[box] (b600) at (5.6,-4.2)   {결과 취득부};
+\node[box] (b700) at (0,-4.2)     {평가부};
+
+\rnum{b100}{100} \rnum{b200}{200} \rnum{b300}{300} \rnum{b400}{400}
+\rnum{b500}{500} \rnum{b600}{600} \rnum{b700}{700}
+
+\draw[ar] (b100.east) --++(0.8,0) |- (b200.west);
+\draw[ar] (b100.east) --++(0.8,0) |- (b300.west);
+\draw[ar] (b200.east) --++(0.8,0) |- ([yshift=3mm]b400.west);
+\draw[ar] (b300.east) --++(0.8,0) |- ([yshift=-3mm]b400.west);
+\draw[ar] (b400.south) -- (b500.north);
+\draw[ar] (b500.west) -- (b600.east);
+\draw[ar] (b600.west) -- (b700.east);
+
+\node[font=\large] at (5.6,-6.3) {도 1};
+\end{tikzpicture}
+\end{center}
+\end{document}
